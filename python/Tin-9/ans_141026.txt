@@ -1,0 +1,115 @@
+1_PRIME:
+n = int(input())
+def nt(n):
+    if n < 2 : return False
+    if n == 2 : return True 
+    for i in range(2,int(n**0.5)+1):
+        if n %i == 0:
+            return False
+    return True
+count = 0
+val = 0
+for i in range(1,n+1):
+    if nt(i):
+        count += 1
+        val += i 
+print(count,' ',val)
+2_SODEP:
+n = int(input())
+a = list(map(int,input().split()))
+def num_check(n):
+    flag = True
+    digit = n
+    while n > 0:
+        digit = n % 10
+        if digit != 6 and digit != 8:
+            return False        
+        n //= 10 
+    return flag 
+
+count = 0
+for num in a:
+    if num_check(num):
+        count += 1
+print(count)
+3_TAMGIAC:
+# bai nay dung 2 pointer
+
+n = int(input())
+a = list(map(int,input().split()))
+a.sort()
+count = 0
+# dem so luong tam giac
+for i in range(n-2):
+    left = i + 1
+    right = n-1
+    while left < right:
+        if a[i] + a[left] > a[right]:
+            count += right - left
+            right -= 1
+        else:
+            left += 1
+print(count)
+
+for i in range(n-1,1,-1):
+    if a[i-2] + a[i-1] > a[i]:
+        print(a[i-2]+a[i-1]+a[i])
+        break 
+
+4_TIMCAP:
+n,x = map(int,input().split())
+a = list(map(int,input().split()))
+count = 0
+for i in range(n-1):
+    if a[i] + a[i+1] == x:
+        count += 1
+print(count)
+6_HOMEWORK:
+n,s = map(int,input().split())
+a = list(map(int,input().split()))
+a.sort()
+count = 0
+for i in range(n):
+    if s >= a[i]:
+        count += 1
+        s += a[i]
+    else:
+        print(count)
+        break
+
+7_greedy:
+n,s = map(int,input().split())
+a = list(map(int,input().split())) # 9 4 4 12 7 
+a.sort()
+count = 0
+for i in range(n):
+    if a[i] < s:
+        count += 1
+        s -= a[i]
+print(count)
+8_DOANCON1:
+#c1:
+n= int(input())
+a = list(map(int,input().split())) # 6 67 8 48 88
+max = float('+inf')
+count = 0
+for i in a:
+    if i < max:
+        max = i
+        count += 1
+    else:
+        max = float('+inf')
+print(count)
+#c2:
+n= int(input())
+a = list(map(int,input().split())) # 6 67 8 48 88
+best = 1
+count = 1
+for i in range(1,n):
+    if a[i] > a[i-1]:
+        count += 1
+        if count > best:
+            best = count
+    else:
+        count = 1
+print(best)
